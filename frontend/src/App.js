@@ -86,6 +86,15 @@ function AppRoutes() {
       />
       
       <Route
+        path="/artist/:id/profile-public"
+        element={
+          <MainLayout showFooter={false}>
+            <ArtistPublicProfile />
+          </MainLayout>
+        }
+      />
+      
+      <Route
         path="/search"
         element={
           <MainLayout>
