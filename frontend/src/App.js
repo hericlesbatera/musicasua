@@ -21,11 +21,10 @@ import AlbumPage from "./pages/AlbumPage";
 import ArtistPublicProfile from "./pages/ArtistPublicProfile";
 
 // Artist Pages
-import Dashboard from "./pages/Artist/Dashboard";
-import Upload from "./pages/Artist/Upload";
+import DashboardNew from "./pages/Artist/DashboardNew";
 import UploadNew from "./pages/Artist/UploadNew";
-import Songs from "./pages/Artist/Songs";
-import Profile from "./pages/Artist/Profile";
+import MyAlbums from "./pages/Artist/MyAlbums";
+import SettingsNew from "./pages/Artist/SettingsNew";
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
