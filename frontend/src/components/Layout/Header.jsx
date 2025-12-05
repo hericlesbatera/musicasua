@@ -86,35 +86,58 @@ const Header = () => {
                     <span className="text-white font-medium hidden md:block">{user.name}</span>
                   </button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="bg-white">
+                <DropdownMenuContent className="bg-white w-56">
                   {isArtist ? (
                     <>
-                      <DropdownMenuItem onClick={() => navigate('/artist/dashboard')}>
-                        Dashboard
+                      <div className="px-2 py-2 text-xs font-semibold text-gray-500 uppercase">
+                        Adicionar
+                      </div>
+                      <DropdownMenuItem onClick={() => navigate('/artist/upload')} className="cursor-pointer">
+                        Novo Upload
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => navigate('/artist/upload')}>
-                        Upload Álbum
+                      
+                      <div className="px-2 py-2 text-xs font-semibold text-gray-500 uppercase mt-2">
+                        Editar Perfil
+                      </div>
+                      <DropdownMenuItem onClick={() => navigate('/artist/albums')} className="cursor-pointer">
+                        Meus Álbuns
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => navigate('/artist/profile')}>
+                      <DropdownMenuItem onClick={() => navigate(`/artist/${user.id}/profile-public`)} className="cursor-pointer">
                         Meu Perfil
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => navigate('/artist/settings')} className="cursor-pointer">
+                        Configurações
+                      </DropdownMenuItem>
+                      
+                      <div className="px-2 py-2 text-xs font-semibold text-gray-500 uppercase mt-2">
+                        Dashboard
+                      </div>
+                      <DropdownMenuItem onClick={() => navigate('/artist/dashboard')} className="cursor-pointer">
+                        Estatísticas
+                      </DropdownMenuItem>
+                      
+                      <div className="border-t border-gray-200 my-2"></div>
+                      <DropdownMenuItem onClick={logout} className="text-red-600 cursor-pointer">
+                        Sair
                       </DropdownMenuItem>
                     </>
                   ) : (
                     <>
-                      <DropdownMenuItem onClick={() => navigate('/favorites')}>
+                      <DropdownMenuItem onClick={() => navigate('/favorites')} className="cursor-pointer">
                         Favoritos
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => navigate('/playlists')}>
+                      <DropdownMenuItem onClick={() => navigate('/playlists')} className="cursor-pointer">
                         Playlists
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => navigate('/premium')}>
+                      <DropdownMenuItem onClick={() => navigate('/premium')} className="cursor-pointer">
                         Assinar Premium
+                      </DropdownMenuItem>
+                      <div className="border-t border-gray-200 my-2"></div>
+                      <DropdownMenuItem onClick={logout} className="text-red-600 cursor-pointer">
+                        Sair
                       </DropdownMenuItem>
                     </>
                   )}
-                  <DropdownMenuItem onClick={logout} className="text-red-600">
-                    Sair
-                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
