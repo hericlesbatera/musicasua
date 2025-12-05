@@ -48,12 +48,29 @@ const Header = () => {
               <DropdownMenuTrigger className="text-white hover:text-gray-200 font-medium transition-colors">
                 Gêneros ▼
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-white">
-                <DropdownMenuItem>Pop</DropdownMenuItem>
-                <DropdownMenuItem>Rock</DropdownMenuItem>
-                <DropdownMenuItem>Hip-Hop</DropdownMenuItem>
-                <DropdownMenuItem>Eletrônica</DropdownMenuItem>
+              <DropdownMenuContent className="bg-white max-h-96 overflow-y-auto">
+                <DropdownMenuItem>Forró</DropdownMenuItem>
+                <DropdownMenuItem>Arrocha</DropdownMenuItem>
+                <DropdownMenuItem>Piseiro</DropdownMenuItem>
+                <DropdownMenuItem>Arrochadeira</DropdownMenuItem>
+                <DropdownMenuItem>Pagode</DropdownMenuItem>
                 <DropdownMenuItem>Sertanejo</DropdownMenuItem>
+                <DropdownMenuItem>Brega Funk</DropdownMenuItem>
+                <DropdownMenuItem>Variados</DropdownMenuItem>
+                <DropdownMenuItem>Samba</DropdownMenuItem>
+                <DropdownMenuItem>Funk</DropdownMenuItem>
+                <DropdownMenuItem>Axé</DropdownMenuItem>
+                <DropdownMenuItem>Reggae</DropdownMenuItem>
+                <DropdownMenuItem>Brega</DropdownMenuItem>
+                <DropdownMenuItem>Gospel</DropdownMenuItem>
+                <DropdownMenuItem>Rap/Hip-Hop</DropdownMenuItem>
+                <DropdownMenuItem>Pop</DropdownMenuItem>
+                <DropdownMenuItem>MPB</DropdownMenuItem>
+                <DropdownMenuItem>Rock</DropdownMenuItem>
+                <DropdownMenuItem>Eletrônica</DropdownMenuItem>
+                <DropdownMenuItem>Podcast</DropdownMenuItem>
+                <DropdownMenuItem>Trap</DropdownMenuItem>
+                <DropdownMenuItem>Frevo</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </nav>
