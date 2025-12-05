@@ -5,12 +5,12 @@ import { Button } from './ui/button';
 
 const HeroSlider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const slides = mockAlbums.slice(0, 3);
+  const slides = mockAlbums.slice(0, 5);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 5000);
+    }, 4000);
     return () => clearInterval(timer);
   }, [slides.length]);
 
@@ -23,58 +23,34 @@ const HeroSlider = () => {
   };
 
   return (
-    <div className="relative w-full h-96 overflow-hidden bg-gradient-to-r from-red-900 to-red-700">
+    <div className="relative w-full h-80 overflow-hidden bg-black">
       {slides.map((album, index) => (
         <div
           key={album.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ${
+          className={`absolute inset-0 transition-opacity duration-700 ${
             index === currentSlide ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: `url(${album.coverImage})`,
-              filter: 'blur(20px) brightness(0.4)',
-            }}
+          <img
+            src={album.coverImage}
+            alt={album.title}
+            className="w-full h-full object-cover"
           />
-          <div className="relative z-10 h-full flex items-center">
-            <div className="max-w-7xl mx-auto px-4 w-full">
-              <div className="flex items-center gap-8">
-                <img
-                  src={album.coverImage}
-                  alt={album.title}
-                  className="w-64 h-64 rounded-lg shadow-2xl"
-                />
-                <div className="text-white">
-                  <p className="text-sm uppercase tracking-wider mb-2">Álbum em Destaque</p>
-                  <h2 className="text-5xl font-bold mb-4">{album.title}</h2>
-                  <p className="text-2xl mb-2">{album.artistName}</p>
-                  <p className="text-lg text-gray-300 mb-6">
-                    {album.releaseYear} • {album.songCount} músicas
-                  </p>
-                  <Button className="bg-red-600 hover:bg-red-700 text-white text-lg px-8 py-6">
-                    Ouvir Agora
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       ))}
 
       {/* Navigation Arrows */}
       <button
         onClick={prevSlide}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-black/50 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors"
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center transition-colors shadow-lg"
       >
-        <ChevronLeft className="w-6 h-6 text-white" />
+        <ChevronLeft className="w-5 h-5 text-white" />
       </button>
       <button
         onClick={nextSlide}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-black/50 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors"
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center transition-colors shadow-lg"
       >
-        <ChevronRight className="w-6 h-6 text-white" />
+        <ChevronRight className="w-5 h-5 text-white" />
       </button>
 
       {/* Dots Indicator */}
@@ -83,8 +59,8 @@ const HeroSlider = () => {
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
-            className={`w-3 h-3 rounded-full transition-all ${
-              index === currentSlide ? 'bg-white w-8' : 'bg-white/50'
+            className={`h-2 rounded-full transition-all ${
+              index === currentSlide ? 'bg-red-600 w-8' : 'bg-white/50 w-2'
             }`}
           />
         ))}
