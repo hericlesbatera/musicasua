@@ -8,6 +8,7 @@ import { Toaster } from "./components/ui/toaster";
 // Layout Components
 import Header from "./components/Layout/Header";
 import Footer from "./components/Layout/Footer";
+import FooterSimple from "./components/Layout/FooterSimple";
 import Player from "./components/Layout/Player";
 
 // Pages
