@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { mockArtists } from '../../mock';
+import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 import { Label } from '../../components/ui/label';
@@ -10,8 +11,25 @@ import { toast } from '../../hooks/use-toast';
 import ArtistSidebar from '../../components/Artist/ArtistSidebar';
 
 const SettingsNew = () => {
-  const [artist, setArtist] = useState(mockArtists[0]);
+  const { user } = useAuth();
+  const [artist, setArtist] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
+  
+  useEffect(() => {
+    // Buscar dados do perfil do localStorage ou usar dados mockados
+    const savedProfile = localStorage.getItem('artistProfile');
+    if (savedProfile) {
+      setArtist(JSON.parse(savedProfile));
+    } else {
+      // Usar dados mockados como padrão
+      const defaultArtist = mockArtists.find(a => a.id === 'a1') || mockArtists[0];
+      setArtist({
+        ...defaultArtist,
+        name: user?.name || defaultArtist.name,
+        avatar: user?.avatar || defaultArtist.avatar
+      });
+    }
+  }, [user]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
