@@ -37,12 +37,25 @@ const SettingsNew = () => {
   };
 
   const handleSave = () => {
+    // Salvar perfil no localStorage
+    localStorage.setItem('artistProfile', JSON.stringify(artist));
     toast({
       title: 'Perfil atualizado!',
       description: 'Suas informações foram salvas com sucesso'
     });
     setIsEditing(false);
   };
+  
+  if (!artist) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex">
+        <ArtistSidebar />
+        <div className="flex-1 flex items-center justify-center">
+          <p className="text-gray-600">Carregando...</p>
+        </div>
+      </div>
+    );
+  }
 
   const handleImageUpload = (type) => {
     toast({
