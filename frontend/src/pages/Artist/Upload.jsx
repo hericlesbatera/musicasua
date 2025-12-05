@@ -173,9 +173,9 @@ const Upload = () => {
         {currentStep === 2 && (
           <Card className="bg-zinc-900 border-red-900/20">
             <CardHeader>
-              <CardTitle className="text-white">2. Informações da Música</CardTitle>
+              <CardTitle className="text-white">2. Informações do Álbum</CardTitle>
               <CardDescription className="text-gray-400">
-                Preencha os detalhes da sua música
+                Preencha os detalhes do seu álbum
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
