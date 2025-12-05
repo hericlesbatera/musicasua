@@ -141,12 +141,12 @@ const AlbumPage = () => {
           {albumSongs.map((song, index) => (
             <div
               key={song.id}
-              className="flex items-center gap-4 px-4 py-3 hover:bg-red-900/20 transition-colors border-b border-white/5 last:border-0 group cursor-pointer"
+              className="flex items-center gap-4 px-4 py-3 hover:bg-red-50 transition-colors border-b border-gray-100 last:border-0 group cursor-pointer"
               onClick={() => playSong(song, albumSongs)}
             >
-              <span className="text-gray-400 w-8 text-center">{String(index + 1).padStart(2, '0')}.</span>
+              <span className="text-gray-600 w-8 text-center font-medium">{String(index + 1).padStart(2, '0')}.</span>
               <div className="flex-1 min-w-0">
-                <p className="text-white font-medium truncate">{song.title}</p>
+                <p className="text-black font-medium truncate">{song.title}</p>
               </div>
               <div className="flex items-center gap-4">
                 <Button
@@ -163,9 +163,9 @@ const AlbumPage = () => {
                     }
                   }}
                 >
-                  <Plus className="w-5 h-5 text-gray-400" />
+                  <Plus className="w-5 h-5 text-gray-600" />
                 </Button>
-                <span className="text-gray-400 text-sm w-12 text-right">
+                <span className="text-gray-600 text-sm w-12 text-right">
                   {formatDuration(song.duration)}
                 </span>
                 <Button
