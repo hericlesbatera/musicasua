@@ -5,7 +5,7 @@ import { Input } from '../../components/ui/input';
 import { Label } from '../../components/ui/label';
 import { Textarea } from '../../components/ui/textarea';
 import { Upload as UploadIcon, Music, AlertCircle, CheckCircle } from 'lucide-react';
-import { toast } from '../../components/ui/use-toast';
+import { toast } from '../../hooks/use-toast';
 
 const Upload = () => {
   const [currentStep, setCurrentStep] = useState(1);
