@@ -153,9 +153,9 @@ function AppRoutes() {
         path="/artist/dashboard"
         element={
           <ProtectedRoute>
-            <MainLayout>
+            <ArtistLayout>
               <Dashboard />
-            </MainLayout>
+            </ArtistLayout>
           </ProtectedRoute>
         }
       />
@@ -164,9 +164,9 @@ function AppRoutes() {
         path="/artist/upload"
         element={
           <ProtectedRoute>
-            <MainLayout>
-              <Upload />
-            </MainLayout>
+            <ArtistLayout>
+              <UploadNew />
+            </ArtistLayout>
           </ProtectedRoute>
         }
       />
@@ -175,9 +175,9 @@ function AppRoutes() {
         path="/artist/songs"
         element={
           <ProtectedRoute>
-            <MainLayout>
+            <ArtistLayout>
               <Songs />
-            </MainLayout>
+            </ArtistLayout>
           </ProtectedRoute>
         }
       />
@@ -186,9 +186,9 @@ function AppRoutes() {
         path="/artist/profile"
         element={
           <ProtectedRoute>
-            <MainLayout>
+            <ArtistLayout>
               <Profile />
-            </MainLayout>
+            </ArtistLayout>
           </ProtectedRoute>
         }
       />
