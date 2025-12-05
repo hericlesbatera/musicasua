@@ -74,7 +74,7 @@ const Player = () => {
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-black border-t border-red-900/30 px-4 py-3 z-50">
+    <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-red-600 to-red-700 border-t border-white/20 px-4 py-3 z-50 shadow-2xl">
       <div className="max-w-screen-2xl mx-auto">
         <div className="flex items-center justify-between gap-4">
           {/* Song Info */}
@@ -82,21 +82,21 @@ const Player = () => {
             <img
               src={currentSong.coverImage}
               alt={currentSong.title}
-              className="w-14 h-14 rounded object-cover"
+              className="w-14 h-14 rounded object-cover shadow-lg"
             />
             <div className="flex-1 min-w-0">
-              <p className="text-white font-medium truncate">{currentSong.title}</p>
-              <p className="text-gray-400 text-sm truncate">{currentSong.artistName}</p>
+              <p className="text-white font-bold truncate">{currentSong.title}</p>
+              <p className="text-white/80 text-sm truncate">{currentSong.artistName}</p>
             </div>
             <Button
               variant="ghost"
               size="icon"
               onClick={handleFavorite}
-              className="hover:bg-red-900/20"
+              className="hover:bg-white/20"
             >
               <Heart
                 className={`w-5 h-5 ${
-                  isFavorite ? 'fill-red-600 text-red-600' : 'text-gray-400'
+                  isFavorite ? 'fill-white text-white' : 'text-white'
                 }`}
               />
             </Button>
