@@ -109,8 +109,8 @@ const Player = () => {
                 variant="ghost"
                 size="icon"
                 onClick={toggleShuffle}
-                className={`hover:bg-red-900/20 ${
-                  isShuffle ? 'text-red-600' : 'text-gray-400'
+                className={`hover:bg-white/20 ${
+                  isShuffle ? 'text-white' : 'text-white/60'
                 }`}
               >
                 <Shuffle className="w-4 h-4" />
@@ -120,23 +120,23 @@ const Player = () => {
                 variant="ghost"
                 size="icon"
                 onClick={handlePrevious}
-                className="text-white hover:bg-red-900/20"
+                className="text-white hover:bg-white/20"
               >
                 <SkipBack className="w-5 h-5" />
               </Button>
 
               <Button
                 onClick={togglePlay}
-                className="w-10 h-10 rounded-full bg-red-600 hover:bg-red-700 text-white"
+                className="w-12 h-12 rounded-full bg-white hover:bg-gray-100 text-red-600 shadow-lg"
               >
-                {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
+                {isPlaying ? <Pause className="w-6 h-6" fill="currentColor" /> : <Play className="w-6 h-6 ml-0.5" fill="currentColor" />}
               </Button>
 
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={handleNext}
-                className="text-white hover:bg-red-900/20"
+                className="text-white hover:bg-white/20"
               >
                 <SkipForward className="w-5 h-5" />
               </Button>
@@ -145,8 +145,8 @@ const Player = () => {
                 variant="ghost"
                 size="icon"
                 onClick={toggleRepeat}
-                className={`hover:bg-red-900/20 ${
-                  repeatMode !== 'off' ? 'text-red-600' : 'text-gray-400'
+                className={`hover:bg-white/20 ${
+                  repeatMode !== 'off' ? 'text-white' : 'text-white/60'
                 }`}
               >
                 <Repeat className="w-4 h-4" />
