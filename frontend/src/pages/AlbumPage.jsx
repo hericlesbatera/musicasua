@@ -134,10 +134,10 @@ const AlbumPage = () => {
 
       {/* Songs List */}
       <div className="max-w-7xl mx-auto px-4 mt-8">
-        <div className="bg-red-600 text-white px-4 py-2 rounded-t-lg">
+        <div className="bg-red-600 text-white px-4 py-3 rounded-t-lg">
           <h2 className="text-xl font-bold">MÚSICAS DO CD</h2>
         </div>
-        <div className="bg-zinc-900 rounded-b-lg">
+        <div className="bg-white border border-gray-200 rounded-b-lg">
           {albumSongs.map((song, index) => (
             <div
               key={song.id}
