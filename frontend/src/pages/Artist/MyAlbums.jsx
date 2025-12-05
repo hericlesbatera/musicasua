@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { mockAlbums } from '../../mock';
 import { useAuth } from '../../context/AuthContext';
-import { Play, Edit, Trash2, Plus } from 'lucide-react';
+import { Play, Edit, Trash2, Plus, Disc } from 'lucide-react';
 import { Button } from '../../components/ui/button';
 import { Card } from '../../components/ui/card';
 import ArtistSidebar from '../../components/Artist/ArtistSidebar';
@@ -10,7 +10,17 @@ import { toast } from '../../hooks/use-toast';
 
 const MyAlbums = () => {
   const { user } = useAuth();
-  const myAlbums = mockAlbums.filter(a => a.artistId === 'a1'); // Filtrar por artista atual
+  const [userAlbums, setUserAlbums] = useState([]);
+  
+  useEffect(() => {
+    // Carregar álbuns do localStorage
+    const savedAlbums = JSON.parse(localStorage.getItem('userAlbums') || '[]');
+    // Combinar com álbuns mockados
+    const allAlbums = [...mockAlbums.filter(a => a.artistId === 'a1'), ...savedAlbums];
+    setUserAlbums(allAlbums);
+  }, []);
+  
+  const myAlbums = userAlbums;
 
   const handleDelete = (albumId) => {
     toast({
