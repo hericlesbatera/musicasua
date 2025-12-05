@@ -6,7 +6,8 @@ import { PlayerProvider } from "./context/PlayerContext";
 import { Toaster } from "./components/ui/toaster";
 
 // Layout Components
-import Sidebar from "./components/Layout/Sidebar";
+import Header from "./components/Layout/Header";
+import Footer from "./components/Layout/Footer";
 import Player from "./components/Layout/Player";
 
 // Pages
@@ -15,6 +16,7 @@ import Home from "./pages/Home";
 import Search from "./pages/Search";
 import Library from "./pages/Library";
 import Premium from "./pages/Premium";
+import AlbumPage from "./pages/AlbumPage";
 
 // Artist Pages
 import Dashboard from "./pages/Artist/Dashboard";
@@ -40,13 +42,14 @@ const ProtectedRoute = ({ children }) => {
   return children;
 };
 
-const MainLayout = ({ children }) => {
+const MainLayout = ({ children, showFooter = true }) => {
   return (
-    <div className="h-screen flex bg-black overflow-hidden">
-      <Sidebar />
-      <main className="flex-1 flex flex-col overflow-hidden">
+    <div className="min-h-screen flex flex-col bg-black">
+      <Header />
+      <main className="flex-1 pb-24">
         {children}
       </main>
+      {showFooter && <Footer />}
       <Player />
     </div>
   );
@@ -62,30 +65,48 @@ function AppRoutes() {
         element={user ? <Navigate to="/" replace /> : <Login />}
       />
       
+      {/* Public Routes - No login required */}
       <Route
         path="/"
         element={
-          <ProtectedRoute>
-            <MainLayout>
-              <Home />
-            </MainLayout>
-          </ProtectedRoute>
+          <MainLayout>
+            <Home />
+          </MainLayout>
+        }
+      />
+      
+      <Route
+        path="/album/:id"
+        element={
+          <MainLayout showFooter={false}>
+            <AlbumPage />
+          </MainLayout>
         }
       />
       
       <Route
         path="/search"
         element={
+          <MainLayout>
+            <Search />
+          </MainLayout>
+        }
+      />
+      
+      {/* Protected Routes - Login required */}
+      <Route
+        path="/library"
+        element={
           <ProtectedRoute>
             <MainLayout>
-              <Search />
+              <Library />
             </MainLayout>
           </ProtectedRoute>
         }
       />
       
       <Route
-        path="/library"
+        path="/favorites"
         element={
           <ProtectedRoute>
             <MainLayout>
@@ -106,7 +127,7 @@ function AppRoutes() {
         }
       />
       
-      {/* Artist Routes */}
+      {/* Artist Routes - Protected */}
       <Route
         path="/artist/dashboard"
         element={
