@@ -6,7 +6,7 @@ import { Label } from '../../components/ui/label';
 import { Textarea } from '../../components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card';
 import { Camera, Save } from 'lucide-react';
-import { toast } from '../../components/ui/use-toast';
+import { toast } from '../../hooks/use-toast';
 
 const Profile = () => {
   const [artist, setArtist] = useState(mockArtists[0]);
