@@ -59,8 +59,11 @@ const MainLayout = ({ children, showFooter = true }) => {
 
 const ArtistLayout = ({ children }) => {
   return (
-    <div className="min-h-screen bg-white pb-24">
-      {children}
+    <div className="min-h-screen flex flex-col bg-white">
+      <Header />
+      <main className="flex-1 pb-24">
+        {children}
+      </main>
       <Player />
     </div>
   );
