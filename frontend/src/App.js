@@ -17,6 +17,7 @@ import Search from "./pages/Search";
 import Library from "./pages/Library";
 import Premium from "./pages/Premium";
 import AlbumPage from "./pages/AlbumPage";
+import ArtistPublicProfile from "./pages/ArtistPublicProfile";
 
 // Artist Pages
 import Dashboard from "./pages/Artist/Dashboard";
