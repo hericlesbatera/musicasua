@@ -12,7 +12,7 @@ import FooterSimple from "./components/Layout/FooterSimple";
 import Player from "./components/Layout/Player";
 
 // Pages
-import Login from "./pages/Login";
+import LoginWhite from "./pages/LoginWhite";
 import HomeImproved from "./pages/HomeImproved";
 import Search from "./pages/Search";
 import Library from "./pages/Library";
