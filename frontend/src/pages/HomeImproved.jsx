@@ -12,6 +12,15 @@ const HomeImproved = () => {
   const lancamentosRef = useRef(null);
   const topCdsRef = useRef(null);
   const [topCdsFilter, setTopCdsFilter] = useState('dia');
+  const [allAlbums, setAllAlbums] = useState([]);
+  
+  useEffect(() => {
+    // Carregar álbuns do localStorage e combinar com mockados
+    const savedAlbums = JSON.parse(localStorage.getItem('userAlbums') || '[]');
+    // Ordenar por mais recentes primeiro
+    const combined = [...savedAlbums.reverse(), ...mockAlbums];
+    setAllAlbums(combined);
+  }, []);
 
   const scrollSection = (ref, direction) => {
     if (ref.current) {
