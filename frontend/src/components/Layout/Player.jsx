@@ -4,7 +4,7 @@ import { usePlayer } from '../../context/PlayerContext';
 import { useAuth } from '../../context/AuthContext';
 import { Slider } from '../ui/slider';
 import { Button } from '../ui/button';
-import { toast } from '../ui/use-toast';
+import { toast } from '../../hooks/use-toast';
 import { formatDuration } from '../../mock';
 
 const Player = () => {
