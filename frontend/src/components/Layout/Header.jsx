@@ -102,7 +102,7 @@ const Header = () => {
                       <DropdownMenuItem onClick={() => navigate('/artist/albums')} className="cursor-pointer">
                         Meus Álbuns
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => navigate(`/artist/${user.id}/profile-public`)} className="cursor-pointer">
+                      <DropdownMenuItem onClick={() => navigate('/artist/a1/profile-public')} className="cursor-pointer">
                         Meu Perfil
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => navigate('/artist/settings')} className="cursor-pointer">
