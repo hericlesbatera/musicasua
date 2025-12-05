@@ -40,11 +40,21 @@ const SettingsNew = () => {
   const handleSave = () => {
     // Salvar perfil no localStorage
     localStorage.setItem('artistProfile', JSON.stringify(artist));
+    
+    // Atualizar nome do usuário no auth
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    currentUser.name = artist.name;
+    currentUser.avatar = artist.avatar;
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+    
     toast({
       title: 'Perfil atualizado!',
       description: 'Suas informações foram salvas com sucesso'
     });
     setIsEditing(false);
+    
+    // Recarregar a página para atualizar o nome no header
+    window.location.reload();
   };
   
   if (!artist) {
