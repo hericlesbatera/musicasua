@@ -126,9 +126,9 @@ const Upload = () => {
         {currentStep === 1 && (
           <Card className="bg-zinc-900 border-red-900/20">
             <CardHeader>
-              <CardTitle className="text-white">1. Envio do Arquivo</CardTitle>
+              <CardTitle className="text-white">1. Envio do Álbum Completo</CardTitle>
               <CardDescription className="text-gray-400">
-                Faça upload do arquivo de áudio (MP3, OGG, M4A, ZIP ou RAR)
+                Faça upload do arquivo RAR contendo todas as músicas do álbum em MP3
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -136,7 +136,7 @@ const Upload = () => {
                 <input
                   type="file"
                   id="audioFile"
-                  accept=".mp3,.ogg,.m4a,.zip,.rar"
+                  accept=".zip,.rar"
                   onChange={(e) => handleFileChange(e, 'audioFile')}
                   className="hidden"
                 />
@@ -145,10 +145,11 @@ const Upload = () => {
                     <UploadIcon className="w-10 h-10 text-red-600" />
                   </div>
                   <p className="text-white font-medium mb-2">
-                    {formData.audioFile ? formData.audioFile.name : 'Clique aqui ou arraste seu arquivo'}
+                    {formData.audioFile ? formData.audioFile.name : 'Clique aqui ou arraste seu arquivo RAR'}
                   </p>
                   <p className="text-gray-400 text-sm">
-                    Arquivos permitidos: MP3, OGG, M4A, ZIP ou RAR (até 250 MB)
+                    Arquivos permitidos: ZIP ou RAR (até 250 MB)<br />
+                    O arquivo deve conter todas as músicas do álbum em formato MP3
                   </p>
                 </label>
               </div>
@@ -157,7 +158,11 @@ const Upload = () => {
                 <AlertCircle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
                 <div className="text-sm text-blue-400">
                   <p className="font-semibold mb-1">Para lembrar:</p>
-                  <p>Realize apenas uploads de sua propriedade ou sobre os quais você detém legalmente os direitos.</p>
+                  <ul className="list-disc list-inside space-y-1">
+                    <li>Realize apenas uploads de sua propriedade ou sobre os quais você detém legalmente os direitos.</li>
+                    <li>O arquivo RAR será extraído e as músicas serão disponibilizadas individualmente.</li>
+                    <li>O álbum completo também ficará disponível para download.</li>
+                  </ul>
                 </div>
               </div>
             </CardContent>
