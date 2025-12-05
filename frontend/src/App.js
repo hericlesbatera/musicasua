@@ -47,12 +47,21 @@ const ProtectedRoute = ({ children }) => {
 
 const MainLayout = ({ children, showFooter = true }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-black">
+    <div className="min-h-screen flex flex-col bg-white">
       <Header />
       <main className="flex-1 pb-24">
         {children}
       </main>
-      {showFooter && <Footer />}
+      {showFooter && <FooterSimple />}
+      <Player />
+    </div>
+  );
+};
+
+const ArtistLayout = ({ children }) => {
+  return (
+    <div className="min-h-screen bg-white pb-24">
+      {children}
       <Player />
     </div>
   );
