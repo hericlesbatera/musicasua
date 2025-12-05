@@ -81,7 +81,7 @@ function AppRoutes() {
         path="/"
         element={
           <MainLayout>
-            <Home />
+            <HomeImproved />
           </MainLayout>
         }
       />
