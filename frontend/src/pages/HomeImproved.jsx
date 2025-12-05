@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { mockSongs, mockAlbums, mockArtists } from '../mock';
 import { usePlayer } from '../context/PlayerContext';
