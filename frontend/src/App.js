@@ -23,6 +23,7 @@ import ArtistPublicProfile from "./pages/ArtistPublicProfile";
 // Artist Pages
 import Dashboard from "./pages/Artist/Dashboard";
 import Upload from "./pages/Artist/Upload";
+import UploadNew from "./pages/Artist/UploadNew";
 import Songs from "./pages/Artist/Songs";
 import Profile from "./pages/Artist/Profile";
 
