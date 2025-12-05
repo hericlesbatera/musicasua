@@ -158,7 +158,7 @@ const Player = () => {
 
             {/* Progress Bar */}
             <div className="flex items-center gap-2">
-              <span className="text-xs text-gray-400 w-10 text-right">
+              <span className="text-xs text-white font-medium w-10 text-right">
                 {formatDuration(Math.floor(currentTime))}
               </span>
               <Slider
@@ -168,7 +168,7 @@ const Player = () => {
                 onValueChange={(value) => seekTo(value[0])}
                 className="flex-1"
               />
-              <span className="text-xs text-gray-400 w-10">
+              <span className="text-xs text-white font-medium w-10">
                 {formatDuration(Math.floor(duration))}
               </span>
             </div>
@@ -176,22 +176,20 @@ const Player = () => {
 
           {/* Additional Controls */}
           <div className="flex items-center gap-2 w-80 justify-end">
-            {isPremium && (
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={handleDownload}
-                className="text-gray-400 hover:text-white hover:bg-red-900/20"
-              >
-                <Download className="w-5 h-5" />
-              </Button>
-            )}
+            <Button
+              variant="ghost"
+              onClick={handleDownload}
+              className="text-white hover:bg-white/20 border border-white/30 px-4"
+            >
+              <Download className="w-4 h-4 mr-2" />
+              BAIXAR
+            </Button>
 
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setShowQueue(!showQueue)}
-              className="text-gray-400 hover:text-white hover:bg-red-900/20"
+              className="text-white hover:bg-white/20"
             >
               <List className="w-5 h-5" />
             </Button>
@@ -200,7 +198,7 @@ const Player = () => {
               variant="ghost"
               size="icon"
               onClick={toggleMute}
-              className="text-gray-400 hover:text-white hover:bg-red-900/20"
+              className="text-white hover:bg-white/20"
             >
               {isMuted || volume === 0 ? (
                 <VolumeX className="w-5 h-5" />
