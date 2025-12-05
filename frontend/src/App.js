@@ -102,7 +102,7 @@ function AppRoutes() {
         path="/artist/:id/profile-public"
         element={
           <MainLayout showFooter={false}>
-            <ArtistPublicProfile />
+            <ProfilePublicNew />
           </MainLayout>
         }
       />
