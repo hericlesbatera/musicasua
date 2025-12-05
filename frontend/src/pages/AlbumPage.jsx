@@ -93,12 +93,12 @@ const AlbumPage = () => {
       </div>
 
       {/* Actions */}
-      <div className="bg-black/50 backdrop-blur-sm">
+      <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex items-center gap-4">
             <Button
               onClick={handlePlayAlbum}
-              className="w-14 h-14 rounded-full bg-red-600 hover:bg-red-700 text-white"
+              className="w-14 h-14 rounded-full bg-red-600 hover:bg-red-700 text-white shadow-lg"
             >
               <Play className="w-6 h-6 ml-1" fill="white" />
             </Button>
@@ -106,18 +106,17 @@ const AlbumPage = () => {
               variant="outline"
               size="icon"
               onClick={handleFavorite}
-              className="w-12 h-12 rounded-full border-white/30 hover:border-white"
+              className="w-12 h-12 rounded-full border-gray-300 hover:border-red-600"
             >
               <Heart
                 className={`w-5 h-5 ${
-                  isFavorite ? 'fill-red-600 text-red-600' : 'text-white'
+                  isFavorite ? 'fill-red-600 text-red-600' : 'text-gray-600'
                 }`}
               />
             </Button>
             <Button
-              variant="outline"
               onClick={handleDownloadAlbum}
-              className="border-white/30 text-white hover:bg-white/10"
+              className="bg-red-600 hover:bg-red-700 text-white px-8 h-12 text-base font-bold shadow-lg"
             >
               <Download className="w-5 h-5 mr-2" />
               BAIXAR CD COMPLETO
@@ -125,9 +124,9 @@ const AlbumPage = () => {
             <Button
               variant="outline"
               size="icon"
-              className="w-12 h-12 rounded-full border-white/30 hover:border-white"
+              className="w-12 h-12 rounded-full border-gray-300 hover:border-red-600"
             >
-              <Share2 className="w-5 h-5 text-white" />
+              <Share2 className="w-5 h-5 text-gray-600" />
             </Button>
           </div>
         </div>
