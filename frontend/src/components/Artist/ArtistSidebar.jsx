@@ -63,9 +63,9 @@ const ArtistSidebar = () => {
             <span>Meus Álbuns</span>
           </Link>
           <Link
-            to={`/artist/${user?.id}/profile-public`}
+            to={`/artist/a1/profile-public`}
             className={`flex items-center gap-3 px-3 py-2 rounded-lg mb-1 ${
-              isActive(`/artist/${user?.id}/profile-public`)
+              isActive(`/artist/a1/profile-public`)
                 ? 'text-gray-900 bg-gray-100'
                 : 'text-gray-600 hover:bg-gray-50'
             }`}
