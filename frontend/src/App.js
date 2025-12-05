@@ -153,7 +153,7 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <ArtistLayout>
-              <Dashboard />
+              <DashboardNew />
             </ArtistLayout>
           </ProtectedRoute>
         }
@@ -171,22 +171,22 @@ function AppRoutes() {
       />
       
       <Route
-        path="/artist/songs"
+        path="/artist/albums"
         element={
           <ProtectedRoute>
             <ArtistLayout>
-              <Songs />
+              <MyAlbums />
             </ArtistLayout>
           </ProtectedRoute>
         }
       />
       
       <Route
-        path="/artist/profile"
+        path="/artist/settings"
         element={
           <ProtectedRoute>
             <ArtistLayout>
-              <Profile />
+              <SettingsNew />
             </ArtistLayout>
           </ProtectedRoute>
         }
