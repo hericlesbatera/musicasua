@@ -1,16 +1,26 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { mockSongs, mockAlbums } from '../mock';
+import { mockSongs, mockAlbums, mockArtists } from '../mock';
 import { usePlayer } from '../context/PlayerContext';
-import { Play } from 'lucide-react';
+import { Play, Disc, TrendingUp, ChevronLeft, ChevronRight, User } from 'lucide-react';
 import { Card } from '../components/ui/card';
+import { Button } from '../components/ui/button';
 import HeroSlider from '../components/HeroSlider';
 
 const Home = () => {
   const { playSong } = usePlayer();
+  const lancamentosRef = useRef(null);
+  const topCdsRef = useRef(null);
+
+  const scrollSection = (ref, direction) => {
+    if (ref.current) {
+      const scrollAmount = direction === 'left' ? -800 : 800;
+      ref.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+  };
 
   return (
-    <div className="flex-1 overflow-y-auto bg-black">
+    <div className="flex-1 overflow-y-auto bg-white">
       {/* Hero Slider */}
       <HeroSlider />
 
