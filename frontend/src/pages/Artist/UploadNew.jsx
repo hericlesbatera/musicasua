@@ -320,12 +320,34 @@ const UploadNew = () => {
                 </div>
               </div>
 
+              {uploading && (
+                <div className="space-y-3 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-gray-700 font-medium">Enviando álbum...</span>
+                    <span className="text-gray-900 font-bold">{uploadProgress}%</span>
+                  </div>
+                  <Progress value={uploadProgress} className="h-2" />
+                  <p className="text-xs text-gray-600">Por favor, não feche esta página</p>
+                </div>
+              )}
+
+              {uploadSuccess && (
+                <div className="p-4 bg-green-50 rounded-lg border border-green-200 flex items-center gap-3">
+                  <CheckCircle className="w-6 h-6 text-green-600" />
+                  <div>
+                    <p className="text-green-900 font-semibold">Álbum publicado com sucesso!</p>
+                    <p className="text-green-700 text-sm">Seu álbum já está disponível na plataforma</p>
+                  </div>
+                </div>
+              )}
+
               <Button
                 type="submit"
-                className="w-full bg-red-600 hover:bg-red-700 text-white h-12 text-base font-semibold"
+                disabled={uploading || uploadSuccess}
+                className="w-full bg-red-600 hover:bg-red-700 text-white h-12 text-base font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Upload className="w-5 h-5 mr-2" />
-                Fazer Upload
+                {uploading ? 'Enviando...' : uploadSuccess ? 'Enviado!' : 'Fazer Upload'}
               </Button>
             </form>
           </Card>
