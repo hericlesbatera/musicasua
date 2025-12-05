@@ -76,7 +76,7 @@ function AppRoutes() {
     <Routes>
       <Route
         path="/login"
-        element={user ? <Navigate to="/" replace /> : <Login />}
+        element={user ? <Navigate to="/" replace /> : <LoginWhite />}
       />
       
       {/* Public Routes - No login required */}
