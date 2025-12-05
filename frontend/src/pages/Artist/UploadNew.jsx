@@ -14,6 +14,9 @@ import { Link, useNavigate } from 'react-router-dom';
 const UploadNew = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadSuccess, setUploadSuccess] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
     description: '',
