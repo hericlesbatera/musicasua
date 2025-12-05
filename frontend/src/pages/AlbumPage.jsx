@@ -62,7 +62,7 @@ const AlbumPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black pb-32">
+    <div className="min-h-screen bg-white pb-32">
       {/* Album Header */}
       <div className="relative bg-gradient-to-b from-red-900 to-black pt-20 pb-8">
         <div className="max-w-7xl mx-auto px-4">
