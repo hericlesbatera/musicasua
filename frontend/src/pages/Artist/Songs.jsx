@@ -9,7 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '../../components/ui/dropdown-menu';
-import { toast } from '../../components/ui/use-toast';
+import { toast } from '../../hooks/use-toast';
 
 const Songs = () => {
   const [songs] = useState(mockSongs.filter(s => s.artistId === 'a1'));
