@@ -59,8 +59,8 @@ const ArtistSidebar = () => {
                 : 'text-gray-600 hover:bg-gray-50'
             }`}
           >
-            <Disc className="w-5 h-5" />
-            <span>Meus Álbuns</span>
+            <Music2 className="w-5 h-5" />
+            <span>Uploads</span>
           </Link>
           <Link
             to={`/artist/a1/profile-public`}
