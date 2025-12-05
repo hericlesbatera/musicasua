@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Check, Download, Music, Smartphone, HeadphonesIcon } from 'lucide-react';
-import { toast } from '../components/ui/use-toast';
+import { toast } from '../hooks/use-toast';
 
 const Premium = () => {
   const { isPremium, upgradeToPremium } = useAuth();
