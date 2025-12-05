@@ -202,7 +202,8 @@ const SettingsNew = () => {
                       {isEditing ? (
                         <Select
                           value={artist.genre || ''}
-                          onValueChange={(value) => setArtist(prev => ({ ...prev, genre: value }))}\n                          disabled={!isEditing}
+                          onValueChange={(value) => setArtist(prev => ({ ...prev, genre: value }))}
+                          disabled={!isEditing}
                         >
                           <SelectTrigger>
                             <SelectValue placeholder="Selecione o gênero" />
