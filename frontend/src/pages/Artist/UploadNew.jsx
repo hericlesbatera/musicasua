@@ -37,28 +37,60 @@ const UploadNew = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.title || !formData.albumFile) {
+    if (!formData.title || !formData.albumFile || !formData.genre) {
       toast({
         title: 'Campos obrigatórios',
-        description: 'Por favor, preencha título e arquivo do álbum',
+        description: 'Por favor, preencha título, gênero e arquivo do álbum',
         variant: 'destructive'
       });
       return;
     }
-    toast({
-      title: 'Álbum enviado!',
-      description: 'Seu álbum foi enviado com sucesso e está sendo processado'
-    });
-    // Reset form
-    setFormData({
-      title: '',
-      description: '',
-      genre: '',
-      coverImage: null,
-      albumFile: null
-    });
+    
+    setUploading(true);
+    setUploadProgress(0);
+    setUploadSuccess(false);
+    
+    // Simular upload com progresso
+    const simulateUpload = () => {
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 5;
+        setUploadProgress(progress);
+        
+        if (progress >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            setUploading(false);
+            setUploadSuccess(true);
+            toast({
+              title: 'Álbum publicado!',
+              description: 'Seu álbum foi enviado com sucesso e já está disponível na plataforma'
+            });
+            
+            // Reset após 3 segundos
+            setTimeout(() => {
+              setFormData({
+                title: '',
+                description: '',
+                genre: '',
+                coverImage: null,
+                albumFile: null
+              });
+              setUploadSuccess(false);
+              setUploadProgress(0);
+              
+              // Resetar inputs de arquivo
+              const fileInputs = document.querySelectorAll('input[type=\"file\"]');
+              fileInputs.forEach(input => input.value = '');
+            }, 3000);
+          }, 500);
+        }
+      }, 100);
+    };
+    
+    simulateUpload();
   };
 
   return (
