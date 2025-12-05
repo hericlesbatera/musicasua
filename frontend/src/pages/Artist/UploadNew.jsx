@@ -62,6 +62,26 @@ const UploadNew = () => {
         if (progress >= 100) {
           clearInterval(interval);
           setTimeout(() => {
+            // Salvar álbum no localStorage
+            const newAlbum = {
+              id: `alb_${Date.now()}`,
+              title: formData.title,
+              artistId: 'a1',
+              artistName: user?.name || 'Artista',
+              coverImage: formData.coverImage 
+                ? URL.createObjectURL(formData.coverImage)
+                : 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=300',
+              releaseYear: new Date().getFullYear(),
+              songCount: 0,
+              genre: formData.genre,
+              description: formData.description
+            };
+            
+            // Obter álbuns existentes
+            const existingAlbums = JSON.parse(localStorage.getItem('userAlbums') || '[]');
+            existingAlbums.push(newAlbum);
+            localStorage.setItem('userAlbums', JSON.stringify(existingAlbums));
+            
             setUploading(false);
             setUploadSuccess(true);
             toast({
@@ -69,7 +89,7 @@ const UploadNew = () => {
               description: 'Seu álbum foi enviado com sucesso e já está disponível na plataforma'
             });
             
-            // Reset após 3 segundos
+            // Reset após 3 segundos e redirecionar
             setTimeout(() => {
               setFormData({
                 title: '',
@@ -84,6 +104,9 @@ const UploadNew = () => {
               // Resetar inputs de arquivo
               const fileInputs = document.querySelectorAll('input[type=\"file\"]');
               fileInputs.forEach(input => input.value = '');
+              
+              // Redirecionar para Meus Álbuns
+              navigate('/artist/albums');
             }, 3000);
           }, 500);
         }
