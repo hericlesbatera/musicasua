@@ -204,13 +204,28 @@ const UploadNew = () => {
                       <SelectValue placeholder="Selecione o gênero" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="pop">Pop</SelectItem>
-                      <SelectItem value="rock">Rock</SelectItem>
-                      <SelectItem value="hiphop">Hip-Hop</SelectItem>
-                      <SelectItem value="eletronica">Eletrônica</SelectItem>
+                      <SelectItem value="forro">Forró</SelectItem>
+                      <SelectItem value="arrocha">Arrocha</SelectItem>
+                      <SelectItem value="piseiro">Piseiro</SelectItem>
+                      <SelectItem value="arrochadeira">Arrochadeira</SelectItem>
+                      <SelectItem value="pagode">Pagode</SelectItem>
                       <SelectItem value="sertanejo">Sertanejo</SelectItem>
+                      <SelectItem value="brega-funk">Brega Funk</SelectItem>
+                      <SelectItem value="variados">Variados</SelectItem>
+                      <SelectItem value="samba">Samba</SelectItem>
                       <SelectItem value="funk">Funk</SelectItem>
+                      <SelectItem value="axe">Axé</SelectItem>
+                      <SelectItem value="reggae">Reggae</SelectItem>
+                      <SelectItem value="brega">Brega</SelectItem>
+                      <SelectItem value="gospel">Gospel</SelectItem>
+                      <SelectItem value="rap-hiphop">Rap/Hip-Hop</SelectItem>
+                      <SelectItem value="pop">Pop</SelectItem>
                       <SelectItem value="mpb">MPB</SelectItem>
+                      <SelectItem value="rock">Rock</SelectItem>
+                      <SelectItem value="eletronica">Eletrônica</SelectItem>
+                      <SelectItem value="podcast">Podcast</SelectItem>
+                      <SelectItem value="trap">Trap</SelectItem>
+                      <SelectItem value="frevo">Frevo</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
