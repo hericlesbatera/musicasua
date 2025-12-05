@@ -13,7 +13,7 @@ import Player from "./components/Layout/Player";
 
 // Pages
 import Login from "./pages/Login";
-import Home from "./pages/Home";
+import HomeImproved from "./pages/HomeImproved";
 import Search from "./pages/Search";
 import Library from "./pages/Library";
 import Premium from "./pages/Premium";
